@@ -56,9 +56,11 @@ for (const post of posts) {
     for (const [gi, rows] of Object.entries(DATA[g]))
       rows.forEach((row, i) => { const t = teamsOf(row); if (t && t.h === x.h && t.a === x.a) where = { gi, i, t }; });
     if (where) {
-      if (where.t.hs === x.hs && where.t.as === x.as) continue;   // invariata: si tengono i dati esistenti
+      const daMC = DATA[g][where.gi][where.i].endsWith(" [MC]");   // provvisoria dal Match Centre: il tabellino la sostituisce
+      if (!daMC && where.t.hs === x.hs && where.t.as === x.as) continue;   // invariata: si tengono i dati esistenti
+      if (daMC && DATA[g][where.gi][where.i] === toLine(x) + " [MC]") { DATA[g][where.gi][where.i] = toLine(x); changes.push(`Confermata dal tabellino girone ${g}, giornata ${where.gi}: ${toLine(x)}`); continue; }
       DATA[g][where.gi][where.i] = toLine(x);
-      changes.push(`Rettifica girone ${g}, giornata ${where.gi}: ${toLine(x)}`);
+      changes.push(`${daMC ? "Dal tabellino (era provvisoria)" : "Rettifica"} girone ${g}, giornata ${where.gi}: ${toLine(x)}`);
       continue;
     }
     // giornata: dal titoletto dell'articolo, altrimenti la prima giornata in cui le due squadre non hanno giocato

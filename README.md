@@ -23,6 +23,15 @@ Legge gli articoli "tabellini" della Serie A pubblicati su [federugby.it](https:
 - La stessa Action aggiunge al blocco `TABELLINI` il testo dei tabellini nuovi; quelli già presenti non vengono toccati, così le correzioni fatte a mano restano.
 - Per lanciarla subito: scheda **Actions** → *Aggiorna risultati* → **Run workflow**.
 
+### Risultati provvisori dal Match Centre (sabato e domenica)
+
+I tabellini escono di solito il lunedì. Per avere i risultati già nel weekend, la stessa Action legge il Match Centre della FIR con `scripts/risultati_mc.mjs`; il sabato e la domenica gira ogni ora dalle 14 alle 23.
+
+- Aggiunge le partite giocate che mancano nel blocco `DATA`, con il punteggio (provvisorio) del Match Centre.
+- Il Match Centre non dà le mete della partita: si ricavano dalla classifica FIR (mete totali meno quelle già nei dati), e la partita entra solo se partite giocate, punti fatti e punti subiti tornano con la classifica. Altrimenti compare un avviso giallo nel riepilogo.
+- Queste righe finiscono con ` [MC]`. Quando esce il tabellino, `scripts/aggiorna.mjs` le sostituisce con i dati definitivi.
+- Per provare senza rete: `node scripts/risultati_mc.mjs risposta.json`.
+
 ### Arbitri e giudici di linea
 
 La stessa Action legge dal Match Centre della FIR (quello della pagina [federugby.it/campionati](https://www.federugby.it/campionati/)) gli ufficiali di gara di ogni partita della Serie A maschile — arbitro, due giudici di linea e TMO — con data, ora e campo, e li salva nel blocco `ARBITRI` di `index.html` (`scripts/arbitri.mjs`). Il blocco viene riscritto a ogni esecuzione con i dati della FIR. Le designazioni escono di solito il giovedì, per questo il giovedì l'Action gira ogni 2 ore. Nella pagina compaiono nella scheda della partita (sezione **Ufficiali di gara**) e, per le partite da giocare, anche nella riga del risultato.
