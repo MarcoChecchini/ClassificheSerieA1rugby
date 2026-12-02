@@ -82,7 +82,8 @@ for (const post of posts) {
   for (const s of skipped) {
     // da segnalare solo se la partita non è già nei dati
     const m = s.match(/^(.+?) – (.+?) \d/);
-    const known = m && Object.values(DATA).some(o => Object.values(o).some(rows => rows.some(r => { const t = teamsOf(r); return t && t.h === m[1] && t.a === m[2]; })));
+    const known = m && Object.values(DATA).some(o => Object.values(o).some(rows => rows.some(r => { const t = teamsOf(r); return t && t.h === m[1] && t.a === m[2] && !r.endsWith(" [MC]"); })));
+    // (una partita ancora provvisoria dal Match Centre si segnala: il suo tabellino non è stato letto)
     if (!known) problems.push(`${s}  (${post.link || post.id})`);
   }
 }

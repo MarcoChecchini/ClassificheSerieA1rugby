@@ -12,6 +12,7 @@ export function htmlToText(html) {
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m)
     .replace(/\u00a0/g, " ")
+    .replace(/[\u2028\u2029]/g, " ")      // separatori di riga Unicode (invisibili): a volte nei testi FIR, rompono le espressioni regolari
     .replace(/[ \t]+/g, " ");
 }
 
