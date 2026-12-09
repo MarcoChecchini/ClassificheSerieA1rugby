@@ -1627,7 +1627,9 @@ function parseTab(txt){
  const body=t.slice(hm[0].length);
  const side={};
  const re=/([A-ZÀ-Ý0-9][A-ZÀ-Ý0-9 .&'’\-]{1,40}):\s*(.+?)\s*All\.\s*[^.]+\./g;let m;
- while((m=re.exec(body))){const tm=findT(m[1].trim());if(tm&&(tm.n===H.n||tm.n===A.n)&&!side[tm.n])side[tm.n]=m[2]}
+ // etichetta della formazione: prima l'alias/regex, poi il nome usato nell'intestazione (es. "ALTO LAZIO" in "LIONS ALTO LAZIO", "ROMA" in "RUGBY ROMA")
+ const lab=l=>{const tm=findT(l);if(tm&&(tm.n===H.n||tm.n===A.n))return tm.n;const k=norm(l);const c=[[hm[1],H.n],[hm[2],A.n]].filter(([s])=>norm(s).includes(k));return c.length===1?c[0][1]:null};
+ while((m=re.exec(body))){const tn=lab(m[1].trim());if(tn&&!side[tn])side[tn]=m[2]}
  if(!side[H.n]||!side[A.n])return{err:"formazioni non trovate: "+hm[1]+" – "+hm[2]};
  const res={h:H.n,a:A.n,hs:+hm[3],as:+hm[4],hth:+hm[5],hta:+hm[6],T:{},warn:[],ev:[],cards:[]};
  res.arb=((body.match(/Arbitro:\s*(.*?)\s*(?:Marcatori:|Note:|$)/)||[,""])[1]).replace(/\.\s*$/,"").trim();
