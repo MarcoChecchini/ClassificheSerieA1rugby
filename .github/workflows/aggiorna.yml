@@ -1,6 +1,7 @@
 name: Aggiorna risultati
 
-# Legge i "tabellini" della Serie A su federugby.it e aggiorna index.html.
+# Legge i "tabellini" della Serie A su federugby.it e aggiorna i file della cartella dati/.
+# Le correzioni a mano stanno in dati/correzioni.js, che il bot non tocca.
 # Orari in UTC (in Italia +1 d'inverno, +2 d'estate).
 on:
   schedule:
@@ -30,7 +31,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Leggi i tabellini e aggiorna index.html
+      - name: Leggi i tabellini e aggiorna risultati e tabellini
         id: agg
         run: node scripts/aggiorna.mjs
 

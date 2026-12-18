@@ -1,0 +1,40 @@
+// CORREZIONI FATTE A MANO
+// Il bot non apre mai questo file. La pagina carica prima i dati del bot e poi applica queste correzioni sopra:
+// anche se il bot riscrive i suoi file, quello che è scritto qui vince sempre.
+// Quando la FIR sistema il dato, la riga si può cancellare.
+// Una correzione che non trova il suo dato viene ignorata e segnalata nella console del browser ("Correzione non applicata").
+// Attenzione alle virgole tra una voce e l'altra e alle virgolette: un errore qui fa saltare tutte le correzioni (il sito funziona lo stesso).
+const CORREZIONI = {
+
+  // RISULTATI: la riga giusta, nello stesso formato di dati/risultati.js (casa - ospite punti - punti ( mete- mete)).
+  // Sostituisce la partita tra le stesse due squadre in quella giornata; se la partita non c'è, la aggiunge.
+  // Per toglierla: { girone: 2, giornata: 5, riga: "...", togli: true }
+  risultati: [
+    // { girone: 2, giornata: 5, riga: "MODENA RUGBY - BRIXIA 24 - 20 ( 3- 2)" },
+  ],
+
+  // TABELLINI: nel tabellino che comincia con "partita" (come in dati/tabellini.js) sostituisce "trova" con "sostituisci".
+  // Il testo da trovare va scritto esattamente come nel tabellino; vengono sostituite tutte le volte che compare.
+  tabellini: [
+    // { partita: "PARMA – PIACENZA", trova: "Sorio", sostituisci: "Sorio jr" },
+  ],
+
+  // ARBITRI: giornata, squadra di casa e ospite (nomi come in dati/squadre.js) e i campi da cambiare
+  // (arb = arbitro, gl = giudici di linea, tmo, data, ora, campo). I nomi si scrivono "COGNOME,NOME" con il comitato.
+  arbitri: [
+    // { giornata: 9, casa: "Rugby Parma", ospite: "Piacenza Rugby", arb: ["ROSSI,MARIO", "PR"] },
+  ],
+
+  // SQUALIFICHE: numero del comunicato e nome del giocatore come in dati/squalifiche.js, poi i campi da cambiare
+  // (motivo, squalifica, periodo, minuto, squadra...). togli: true per toglierla.
+  // Se la voce non c'è viene aggiunta: in quel caso scrivi anche data e squadra.
+  squalifiche: [
+    // { com: 3, nome: "FARINACCI LORENZO", motivo: "ginocchiata", squalifica: "un mese di squalifica" },
+  ],
+
+  // SANZIONI (multe, ammonizioni...): numero del comunicato, un pezzo del testo per trovarla ("cerca") e i campi da cambiare.
+  // togli: true per toglierla.
+  sanzioni: [
+    // { com: 1, cerca: "ANDREOLI RICCARDO", testo: "..." },
+  ],
+};

@@ -117,7 +117,7 @@ function scoreMatch(rest, homeLbl, awayLbl, hs, as) {
   return { tries };
 }
 
-// teams: [{n, g, re}] dal file index.html
+// teams: [{n, g, re}] dal file dati/squadre.js
 export function parseArticle(html, teams) {
   const find = s => { s = plain(s).toUpperCase().trim(); return teams.find(t => t.re.test(s)); };
   const text = htmlToText(html);
@@ -140,7 +140,7 @@ export function parseArticle(html, teams) {
   return { matches: out, skipped };
 }
 
-// Riga nel formato usato da index.html
+// Riga nel formato usato da dati/risultati.js
 export const toLine = x => `${plain(x.h).toUpperCase()} - ${plain(x.a).toUpperCase()} ${x.hs} - ${x.as} ( ${x.ht}- ${x.at})`;
 
 // Testo completo di ogni partita dell'articolo (formazioni, marcatori, note), per la pagina dei giocatori.

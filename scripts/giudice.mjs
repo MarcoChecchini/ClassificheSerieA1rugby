@@ -1,11 +1,11 @@
 // Legge i comunicati del Giudice Sportivo della Serie A maschile (PDF su federugby.it)
-// e salva in index.html, nel blocco SQUALIFICHE, le squalifiche dei giocatori con il motivo.
+// e salva in dati/squalifiche.js le squalifiche dei giocatori con il motivo, e in dati/sanzioni.js le altre voci.
 // Uso: node scripts/giudice.mjs          (scarica i comunicati della stagione)
 //      node scripts/giudice.mjs --dump   (stampa solo il testo dei PDF, per le prove)
 // Serve pdfjs-dist:  npm i --no-save pdfjs-dist@4
 import fs from "node:fs";
+import { leggiDati, scriviDati } from "./dati.mjs";
 
-const FILE = new URL("../index.html", import.meta.url);
 const SITE = "https://www.federugby.it";
 const STAGIONE = process.env.STAGIONE_GS || "2026.2027";        // come nel nome dei PDF: COMAMASCH04GS2026.2027.pdf
 const UA = { "User-Agent": "ClassificheSerieA1rugby (+https://github.com/MarcoChecchini/ClassificheSerieA1rugby)" };
@@ -132,12 +132,13 @@ if (process.argv.includes("--file")) {
   process.exit(0);
 }
 
-const html = fs.readFileSync(FILE, "utf8");
+const html = leggiDati("squalifiche.js");
+const htmlZ = leggiDati("sanzioni.js");
 const bm = html.match(/\/\*SQUALIFICHE-INIZIO\*\/([\s\S]*?)\/\*SQUALIFICHE-FINE\*\//);
-if (!bm && !DUMP) throw new Error("Blocco SQUALIFICHE-INIZIO / SQUALIFICHE-FINE non trovato in index.html");
+if (!bm && !DUMP) throw new Error("Blocco SQUALIFICHE-INIZIO / SQUALIFICHE-FINE non trovato in dati/squalifiche.js");
 const OLD = bm ? JSON.parse(bm[1]) : [];
 const giaFatti = new Set(OLD.map(s => s.pdf));    // i comunicati già letti non si toccano: restano le correzioni a mano
-const zm = html.match(/\/\*SANZIONI-INIZIO\*\/([\s\S]*?)\/\*SANZIONI-FINE\*\//);
+const zm = htmlZ.match(/\/\*SANZIONI-INIZIO\*\/([\s\S]*?)\/\*SANZIONI-FINE\*\//);
 const OLDZ = zm ? JSON.parse(zm[1]) : [];
 const giaFattiZ = new Set(OLDZ.map(s => s.pdf));
 
@@ -166,10 +167,10 @@ for (const c of list) {
 }
 if (DUMP) process.exit(0);
 
-let out = html;
+let out = html, outZ = htmlZ;
 if (nuoviZ.length) {
   const all = [...OLDZ, ...nuoviZ].sort((a, b) => a.com - b.com);
-  out = out.replace(zm[0], "/*SANZIONI-INIZIO*/[\n" + all.map(s => JSON.stringify(s)).join(",\n") + "\n]/*SANZIONI-FINE*/");
+  outZ = outZ.replace(zm[0], "/*SANZIONI-INIZIO*/[\n" + all.map(s => JSON.stringify(s)).join(",\n") + "\n]/*SANZIONI-FINE*/");
   console.log(`Aggiunte ${nuoviZ.filter(s => !s.vuoto).length} altre voci del Giudice Sportivo.`);
 }
 if (nuovi.length) {
@@ -178,11 +179,12 @@ if (nuovi.length) {
   out = out.replace(bm[0], block);
   console.log(`Aggiunte ${nuovi.filter(s => !s.vuoto).length} squalifiche da ${new Set(nuovi.map(s => s.com)).size} comunicati.`);
 } else console.log("Nessun comunicato nuovo.");
-if (out !== html) fs.writeFileSync(FILE, out);
+if (out !== html) scriviDati("squalifiche.js", out);
+if (outZ !== htmlZ) scriviDati("sanzioni.js", outZ);
 
 if (process.env.GITHUB_STEP_SUMMARY) {
   let md = `### Giudice Sportivo\n\nComunicati letti: ${list.map(c => c.num).join(", ") || "nessuno"}. Squalifiche nuove: ${nuovi.filter(s => !s.vuoto).length}.\n`;
-  if (problemi.length) md += "\n**Da controllare a mano** (blocco `SQUALIFICHE` di `index.html`):\n\n" + problemi.map(p => "- " + p).join("\n") + "\n";
+  if (problemi.length) md += "\n**Da controllare a mano** (`dati/squalifiche.js`, oppure una riga in `dati/correzioni.js`):\n\n" + problemi.map(p => "- " + p).join("\n") + "\n";
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
 }
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `problemi_gs=${problemi.length}\n`);
