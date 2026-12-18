@@ -259,9 +259,6 @@ const T=[
 ["Roma Olimpic",4,/OLIMPIC|^RUGBY ROMA$/],["Rugby Gubbio",4,/GUBBIO/],["FifaSecurity San Benedetto",4,/SAN BENEDETTO/],["US Roma Rugby",4,/US ROMA/],["Paganica Rugby",4,/PAGANICA/],["Lions Alto Lazio",4,/LIONS/],["Primavera Rugby",4,/PRIMAVERA/],["RNA",4,/\bRNA\b|AFRAGOLA/],["CUS Catania",4,/CATANIA/],["Lazio Rugby 1927",4,/S\.S\. LAZIO|LAZIO RUGBY|^LAZIO$/],["Rugby Perugia",4,/PERUGIA/],["L’Aquila Rugby",4,/AQUILA/]
 ].map(([n,g,re])=>({n,g,re}));
 const PEN=[{t:"Amatori Rugby Alghero",r:0,p:-4},{t:"Rugby Viadana",r:0,p:-4}];
-/* ===== ARBITRI =====
-   Ufficiali di gara dal Match Centre FIR (arbitro, giudici di linea, TMO) con data, ora e campo.
-   Li aggiorna in automatico scripts/arbitri.mjs (le designazioni escono di solito il giovedì). */
 const ARBITRI=/*ARBITRI-INIZIO*/[
 {"g":1,"gi":1,"h":"Livorno Rugby","a":"Amatori Rugby Alghero","data":"2026-10-18","ora":"15:30","campo":"C. MONTANO","arb":["MENGA,PIETRO","BA"],"gl":[["MIRABELLA,FRANCESCO MARIA","PI"],["MARINAI,GABRIELE","LI"]]},
 {"g":1,"gi":1,"h":"Rugby Cavalieri","a":"CUS Torino","data":"2026-10-18","ora":"15:30","campo":"CAMPO CARLO MONTANO","arb":["CHIRNOAGA,GABRIEL IONUT","RM"],"gl":[["DI CAMILLO,MIRKO","PE"],["AQUILANO,EDOARDO","PO"]]},
@@ -796,8 +793,6 @@ const arbOf=(ri,h,a)=>ARBITRI.find(x=>x.gi===ri+1&&x.h===h&&x.a===a)||ARBITRI.fi
 const tcap=s=>String(s).toLowerCase().replace(/(^|[\s’'-])(\S)/g,(a,b,c)=>b+c.toUpperCase());
 const fmtP=p=>{if(!p)return"";const[c,n]=p[0].split(",");return tcap((n?n.trim()+" ":"")+c.trim())+(p[1]?` <span class="eq">(${p[1]})</span>`:"")};
 const surP=p=>p?tcap(p[0].split(",")[0].trim()):"";
-// Risultati per girone e giornata. Aggiornati in automatico da scripts/aggiorna.mjs (GitHub Action);
-// si possono anche correggere a mano: una riga per partita, mete tra parentesi.
 const DATA=/*DATI-INIZIO*/{
 "1":{
  "1":[
@@ -1180,10 +1175,6 @@ document.addEventListener("click",e=>{
  const tm=e.target.closest("[data-team]");if(tm){TEAM=tm.dataset.team;Q="";renderRose();scrollTo(0,0);return}
  if(e.target.closest("[data-back]")){TEAM=null;Q="";renderRose()}});
 
-/* ===== TABELLINI =====
-   Un elemento per partita: il testo del tabellino come pubblicato dalla FIR.
-   Li aggiunge in automatico scripts/aggiorna.mjs; si possono anche correggere a mano.
-   Giornata, squadre, minuti e punti dei giocatori vengono calcolati nella pagina. */
 const TABELLINI=/*TABELLINI-INIZIO*/[
 "VII TORINO – ISWEB AVEZZANO 19-35 (5-13) – VII TORINO: Ma. Monfrino; Librera, Toniolo, De Razza, Paoletti; Galimberti (20’ st Aufrere), Russo (20’ st Boissier); Mi. Monfrino, Mezzano (23’ st Serra), Nanetti (25’ st Ciraulo); Mirenzi (8’ st Cherubini), Ghilardi; Angotti (18’ st Cavallero), Reina, Montaldo Lo Greco (16’ st Baccolo). All. Bester. AVEZZANO: Bernardi; Pirruccio (35’ st Tinarelli), Teodori, Lisciani, Di Giammarco (35’ st Du Toit); Carnino, Fagioli (27’ pt P. Bartolini); Grant, Fierro, Del Vecchio (17’ st Bianca); Munro (17’ st Ponzi), Ruiz; Silla (1’ st Cavallin), R. Mey (1’ st Maggiore), Mocerino (10’ st D. Di Giacomo). All. Rotilio. Arbitro: Meschini di Milano. Marcatori: 1’ e 5’ cp Fagioli, 30’ m. Bernardi tr. Carnino, 37’ m. Reina; st: 7’ m. Del Vecchio, 13’ m.tecnica Avezzano, 16’ m. Cavallero tr. Russo, 25’ cp Carnino, 29’ m. Paoletti tr. Boissier, 40’ m. Ponzi tr. Du Toit. Note: espulso Ma. Monfrino al 19’ st (doppio giallo); esp.temp. di Ma. Monfrino (19’ pt), Angotti (24’ pt), Paoletti (11’ st) e Pirruccio (19’ st).",
 "PARMA – PIACENZA 33-45 (19-31) – PARMA: Cioffi; Sorio, Bordini (10’ st C. Degli Antoni), Manfrini, Bosi; Cantoni (1’ st M. Paternieri), L. Degli Antoni; Manni (25’ st Balestrieri), Adorni, Berghenti (1’ st Pop); Mordacci, Bonetti (10’ st Sharku); Babbo (4’-6’ pt Sharku; 10’ st Ofori Kissi), Gosa (6’ st Nisica), D’Amico (1’ st Calì). All. F. Frati. PIACENZA: S. Cornelli (10’ pt Misseroni); T. Roda, B. Guerra, Biffi, Bertorello; Manciulli, D. Ravilli; M. Cornelli, Savi (36’ pt-4’ st Badagnani; 12’ st Bonatti), Dene; Melegari, Lekic (24’ st Baas); Esposito (1’ st Greco), J. Guerra, Lovotti (20’ st Badagnani). All. Forte. Arbitro: Frasson di Treviso. Marcatori: 2’ m. Dene, 5’ m. Gosa, 10’ m. D. Ravilli tr. B. Guerra, 11’ m. Dene, 21’ m. Biffi tr. B. Guerra, 28’ m. Dene tr. B. Guerra, 34’ m.tecnica Parma, 40’ m. Bosi tr. Cantoni; st: 14’ m. D. Ravilli tr. B. Guerra, 28’ m. Nisica tr. Paternieri, 36’ m. Pop tr. Paternieri, 40’ m. Greco tr. B. Guerra. Note: esp.temp. di Ravilli (30’ pt) e Lovotti (35’ pt-4’ st).",
@@ -1367,9 +1358,6 @@ const TABELLINI=/*TABELLINI-INIZIO*/[
 "GUBBIO – LIONS ALTO LAZIO 35-27 (15-14) – GUBBIO: Bruno; Ghirelli, Tomassoli, Crotti, Di Fiore; Smacchi, Cattaneo (30’ st Muzzi); Urbanelli, Neethling, Artuso; Caroli (13’ st Nucciarelli), Capannelli; Giacomini, G. Agnelli (27’ st Pretotto), A. Fioriti. All. McDonnell. ALTO LAZIO: Crinò; Morgantini (1’ st Castellucci), Fabbri, Biagetti (1’ st Lunedini), Garbuglia; Marini, Milani; G. Lanzi, A. Lanzi, Crescimbeni (1’ st Di Filippo); Spada (38’ pt Longo), Santucci (1’ st Cuomo); An. Raschi (1’ st Al. Raschi), Duri, Guerra (21’ st Ferrilli). All. Belli e Borgatti. Arbitro: Fagiolo di Roma. Marcatori: 13’ m. Guerra tr. Fabbri, 33’ m. Morgantini tr. Fabbri, 35’ m. Ghirelli tr. Tomassoli, 39’ m. Bruno, 40’ cp Tomassoli; st: 4’ m. Artuso tr. Tomassoli, 18’ m.tecnica Gubbio, 19’ m. Crinò tr. Fabbri, 27’ cp Fabbri, 37’ cp Tomassoli, 39’ cp Fabbri, 41’ cp Tomassoli. Note: esp.temp. di Cattaneo (13’ pt), Longo (39’ pt), Di Filippo (18’ st) e Giacomini (27’ st)."
 ]/*TABELLINI-FINE*/;
 
-/* ===== SQUALIFICHE =====
-   Dai comunicati del Giudice Sportivo (PDF su federugby.it): una voce per giocatore squalificato.
-   Le aggiunge in automatico scripts/giudice.mjs; si possono correggere a mano (i comunicati già letti non vengono riscritti). */
 const SQUALIFICHE=/*SQUALIFICHE-INIZIO*/[
 {"com":1,"data":"2026-10-21","pdf":"https://www.federugby.it/wp-content/uploads/COMAMASCH01GS2026.2027.pdf","nome":"LUBIATO MORGAN","squadra":"RUGBY CASALE ASD","motivo":"doppio cartellino giallo","squalifica":"una settimana di squalifica automatica","periodo":"dal 19/10/2026 al 25 Ottobre 2026 compresi","minuto":65,"testo":"espulso temporaneamente al 7° ed al 25° del 2°tempo, infraz. Art. 026/02 lett. b) (doppio cartellino giallo), UNA SETTIMANA DI SQUALIFICA AUTOMATICA (dal 19/10/2026 al 25 Ottobre 2026 compresi)"},
 {"com":1,"data":"2026-10-21","pdf":"https://www.federugby.it/wp-content/uploads/COMAMASCH01GS2026.2027.pdf","nome":"MONFRINO MARCO","squadra":"VII RUGBY TORINO SSD A R.L.","motivo":"doppio cartellino giallo","squalifica":"una settimana di squalifica automatica","periodo":"dal 19/10/2026 al 25 Ottobre 2026 compresi","minuto":53,"testo":"espulso temporaneamente al 20° del 1°tempo ed al 13° del 2°tempo, infraz. Art. 026/02 lett. b) (doppio cartellino giallo), UNA SETTIMANA DI SQUALIFICA AUTOMATICA (dal 19/10/2026 al 25 Ottobre 2026 compresi)"},
@@ -1389,10 +1377,6 @@ const SQUALIFICHE=/*SQUALIFICHE-INIZIO*/[
 {"com":8,"data":"2026-12-16","pdf":"https://www.federugby.it/wp-content/uploads/COMAMASCH08GS2026.2027.pdf","nome":"LIBERATORE FEDERICO","squadra":"POLISPORTIVA PAGANICA RUGBY ASD","motivo":"pugni","squalifica":"due settimane di squalifica","periodo":"dal 14/12/2026 al 27 Dicembre 2026 compresi","minuto":72,"testo":"espulso al 32° del 2°tempo, infraz. Art. 027/01 lett. k) (pugni), DUE SETTIMANE DI SQUALIFICA (dal 14/12/2026 al 27 Dicembre 2026 compresi)"}
 ]/*SQUALIFICHE-FINE*/;
 
-/* ===== SANZIONI =====
-   Le altre voci dei comunicati del Giudice Sportivo (ammende alle società, ammonizioni, sanzioni a dirigenti e tecnici...).
-   Le aggiunge in automatico scripts/giudice.mjs; si possono correggere a mano. La pagina mostra nella scheda della partita
-   solo le multe alle squadre, prese dal primo comunicato uscito dopo la partita. */
 const SANZIONI=/*SANZIONI-INIZIO*/[
 {"com":1,"data":"2026-10-21","pdf":"https://www.federugby.it/wp-content/uploads/COMAMASCH01GS2026.2027.pdf","sezione":"SANZIONI DI GIOCO ADOTTATE DALL'ARBITRO - AUTOMATICHE","testo":"ANDREOLI RICCARDO, della ASD VILLORBA RUGBY, espulso temporaneamente al 35° del 2°tempo"},
 {"com":1,"data":"2026-10-21","pdf":"https://www.federugby.it/wp-content/uploads/COMAMASCH01GS2026.2027.pdf","sezione":"SANZIONI DI GIOCO ADOTTATE DALL'ARBITRO - AUTOMATICHE","testo":"ANGOTTI CHRISTIAN, della VII RUGBY TORINO SSD A R.L., espulso temporaneamente al 24° del 1°tempo"},
