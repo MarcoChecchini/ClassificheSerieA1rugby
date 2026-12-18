@@ -1,0 +1,9 @@
+// File aggiornato solo a mano.
+// Squadre: nome mostrato, girone (1 = A1, 2-4 = gironi A2) ed espressione regolare con i nomi usati dalla FIR.
+// Se la FIR usa un nome nuovo, aggiungi l'alias all'espressione regolare della squadra.
+const T=[
+["Livorno Rugby",1,/LIVORNO/],["Isweb Avezzano",1,/AVEZZANO/],["Rugby Calvisano",1,/CALVISANO/],["Piacenza Rugby",1,/PIACENZA/],["Unione Rugby Capitolina",1,/CAPITOLINA/],["CUS Torino",1,/CUS TORINO|C\.U\.S\. TORINO/],["Pesaro Rugby",1,/PESARO/],["Rugby Cavalieri",1,/CAVALIERI/],["Rugby Parma",1,/PARMA/],["Valsugana Rugby Junior Padova",1,/VALSUGANA/],["VII Rugby Torino",1,/\bVII\b/],["Amatori Rugby Alghero",1,/ALGHERO/],
+["Amatori&Union Milano",2,/AMATORI&UNION/],["Modena Rugby",2,/MODENA/],["Brixia",2,/BRIXIA/],["Rugby Lecco",2,/LECCO/],["Italian Floor Bergamo",2,/BERGAMO/],["Unione Monferrato",2,/MONFERRATO/],["Rugby Milano",2,/^RUGBY MILANO|^ASR MILANO/],["CUS Genova",2,/GENOVA/],["CUS Milano",2,/CUS MILANO|C\.U\.S\. MILANO/],["Rugby Viadana",2,/VIADANA/],["Rugby Rovato",2,/ROVATO/],["Stade Valdôtain",2,/VALDOTAIN/],
+["Rugby Casale",3,/CASALE/],["Romagna RFC",3,/ROMAGNA/],["Bologna Rugby",3,/BOLOGNA/],["Unione Rugby Firenze",3,/FIRENZE/],["Omar Villorba",3,/VILLORBA/],["Rugby San Donà",3,/SAN DON/],["Ruggers Tarvisium",3,/TARVISIUM/],["Patavium Rugby Union",3,/PATAVIUM/],["Rugby Paese",3,/PAESE/],["Rugby Junior Badia 2.0",3,/BADIA/],["Rugby Feltre",3,/FELTRE/],["Valpolicella Rugby",3,/VALPOLICELLA/],
+["Roma Olimpic",4,/OLIMPIC|^RUGBY ROMA$/],["Rugby Gubbio",4,/GUBBIO/],["FifaSecurity San Benedetto",4,/SAN BENEDETTO/],["US Roma Rugby",4,/US ROMA/],["Paganica Rugby",4,/PAGANICA/],["Lions Alto Lazio",4,/LIONS/],["Primavera Rugby",4,/PRIMAVERA/],["RNA",4,/\bRNA\b|AFRAGOLA/],["CUS Catania",4,/CATANIA/],["Lazio Rugby 1927",4,/S\.S\. LAZIO|LAZIO RUGBY|^LAZIO$/],["Rugby Perugia",4,/PERUGIA/],["L’Aquila Rugby",4,/AQUILA/]
+].map(([n,g,re])=>({n,g,re}));

@@ -1,23 +1,22 @@
-// Legge i "tabellini" della Serie A da federugby.it e aggiorna i risultati in index.html.
+// Legge i "tabellini" della Serie A da federugby.it e aggiorna i risultati (dati/risultati.js) e i tabellini (dati/tabellini.js).
 // Uso: node scripts/aggiorna.mjs            (scarica gli articoli dal sito)
 //      node scripts/aggiorna.mjs file.json  (usa un file con [{id,date,title,content}] per le prove)
 import fs from "node:fs";
 import { parseArticle, toLine, matchTexts } from "./tabellini.mjs";
+import { leggiDati, scriviDati, squadre, correzioni } from "./dati.mjs";
 
-const FILE = new URL("../index.html", import.meta.url);
 const API = "https://www.federugby.it/wp-json/wp/v2/posts";
 const DA = process.env.STAGIONE_DAL || "2026-08-01T00:00:00"; // inizio stagione
 
-const html = fs.readFileSync(FILE, "utf8");
+const html = leggiDati("risultati.js");
+const htmlTab = leggiDati("tabellini.js");
 
 // squadre e regole di riconoscimento: le stesse usate dalla pagina
-const tSrc = html.match(/const T=(\[[\s\S]*?\]\.map\(\(\[n,g,re\]\)=>\(\{n,g,re\}\)\));/);
-if (!tSrc) throw new Error("Tabella squadre (const T) non trovata in index.html");
-const T = new Function("return " + tSrc[1])();
+const T = squadre();
 const find = s => { s = s.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase(); return T.find(t => t.re.test(s)); };
 
 const dm = html.match(/\/\*DATI-INIZIO\*\/([\s\S]*?)\/\*DATI-FINE\*\//);
-if (!dm) throw new Error("Blocco DATI-INIZIO / DATI-FINE non trovato in index.html");
+if (!dm) throw new Error("Blocco DATI-INIZIO / DATI-FINE non trovato in dati/risultati.js");
 const DATA = JSON.parse(dm[1]);
 
 const teamsOf = line => {
@@ -37,11 +36,14 @@ async function getPosts() {
 }
 
 // testi dei tabellini usati dalla pagina dei giocatori (blocco TABELLINI)
-const tm = html.match(/\/\*TABELLINI-INIZIO\*\/([\s\S]*?)\/\*TABELLINI-FINE\*\//);
+const tm = htmlTab.match(/\/\*TABELLINI-INIZIO\*\/([\s\S]*?)\/\*TABELLINI-FINE\*\//);
 const TAB = tm ? JSON.parse(tm[1]) : null;
 const tabKey = s => { const m = s.match(/^(.+?)\s+[–—-]\s+(.+?)\s+\d+\s*[-–—]/); if (!m) return null; const h = find(m[1]), a = find(m[2]); return h && a ? h.n + "|" + a.n : null; };
 const tabKeys = new Set((TAB || []).map(tabKey).filter(Boolean));
 const tabNew = [];
+
+// risultati inseriti a mano in dati/correzioni.js: non vanno segnalati come "da inserire"
+const CORR = correzioni().risultati || [];
 
 const posts = (await getPosts()).sort((a, b) => a.date.localeCompare(b.date));
 const changes = [], problems = [];
@@ -82,7 +84,9 @@ for (const post of posts) {
   for (const s of skipped) {
     // da segnalare solo se la partita non è già nei dati
     const m = s.match(/^(.+?) – (.+?) \d/);
-    const known = m && Object.values(DATA).some(o => Object.values(o).some(rows => rows.some(r => { const t = teamsOf(r); return t && t.h === m[1] && t.a === m[2] && !r.endsWith(" [MC]"); })));
+    const same = r => { const t = teamsOf(r); return t && t.h === m[1] && t.a === m[2]; };
+    const known = m && (Object.values(DATA).some(o => Object.values(o).some(rows => rows.some(r => same(r) && !r.endsWith(" [MC]"))))
+      || CORR.some(c => same(String(c.riga || ""))));   // già inserita a mano in dati/correzioni.js
     // (una partita ancora provvisoria dal Match Centre si segnala: il suo tabellino non è stato letto)
     if (!known) problems.push(`${s}  (${post.link || post.id})`);
   }
@@ -98,8 +102,8 @@ if (changes.length) {
   const block = "{\n" + gs.join(",\n") + "\n}";
   out = out.replace(dm[0], `/*DATI-INIZIO*/${block}/*DATI-FINE*/`);
 }
-if (tabNew.length) out = out.replace(tm[0], "/*TABELLINI-INIZIO*/[\n" + TAB.map(t => JSON.stringify(t)).join(",\n") + "\n]/*TABELLINI-FINE*/");
-if (out !== html) fs.writeFileSync(FILE, out);
+if (out !== html) scriviDati("risultati.js", out);
+if (tabNew.length) scriviDati("tabellini.js", htmlTab.replace(tm[0], "/*TABELLINI-INIZIO*/[\n" + TAB.map(t => JSON.stringify(t)).join(",\n") + "\n]/*TABELLINI-FINE*/"));
 
 const report = [
   `Articoli letti: ${posts.length}`,

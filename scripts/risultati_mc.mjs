@@ -1,6 +1,6 @@
 // Risultati "in diretta" dal Match Centre della FIR (www.federugby.it/campionati/).
 // I tabellini escono di solito il lunedì; il Match Centre ha il punteggio (provvisorio) già la domenica sera.
-// Per ogni partita giocata che manca nel blocco DATA di index.html la aggiunge con il punteggio del Match Centre.
+// Per ogni partita giocata che manca in dati/risultati.js la aggiunge con il punteggio del Match Centre.
 // Il Match Centre non dà le mete della singola partita: si ricavano dalla classifica
 // (mete totali della squadra meno quelle delle partite già in DATA), e solo se i conti tornano
 // (partite giocate e punti fatti/subiti uguali a quelli della classifica FIR).
@@ -9,22 +9,20 @@
 //      node scripts/risultati_mc.mjs file.json    (usa una risposta già salvata, per le prove)
 import fs from "node:fs";
 import { toLine } from "./tabellini.mjs";
+import { leggiDati, scriviDati, squadre } from "./dati.mjs";
 
-const FILE = new URL("../index.html", import.meta.url);
 const UA = { "User-Agent": "ClassificheSerieA1rugby (+https://github.com/MarcoChecchini/ClassificheSerieA1rugby)" };
 const STAG = process.env.STAGIONE_MC || "20262027";
 const CAT = process.env.CATEGORIA_MC || "522" + STAG;
 const URL_API = `https://www.federugby.it/matchcentre/firapi.php?action=dettagli&id=${CAT}&session_id=${STAG.slice(4)}`;
 const MC = " [MC]";
 
-const html = fs.readFileSync(FILE, "utf8");
-const tSrc = html.match(/const T=(\[[\s\S]*?\]\.map\(\(\[n,g,re\]\)=>\(\{n,g,re\}\)\));/);
-if (!tSrc) throw new Error("Tabella squadre (const T) non trovata in index.html");
-const T = new Function("return " + tSrc[1])();
+const html = leggiDati("risultati.js");
+const T = squadre();
 const find = s => { s = String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase(); return T.find(t => t.re.test(s)); };
 
 const dm = html.match(/\/\*DATI-INIZIO\*\/([\s\S]*?)\/\*DATI-FINE\*\//);
-if (!dm) throw new Error("Blocco DATI-INIZIO / DATI-FINE non trovato in index.html");
+if (!dm) throw new Error("Blocco DATI-INIZIO / DATI-FINE non trovato in dati/risultati.js");
 const DATA = JSON.parse(dm[1]);
 
 const rowOf = line => {
@@ -130,7 +128,7 @@ if (changes.length) {
       ` "${gi}":[\n` + DATA[g][gi].map(r => "  " + JSON.stringify(r)).join(",\n") + "]");
     return `"${g}":{\n` + gis.join(",\n") + "}";
   });
-  fs.writeFileSync(FILE, html.replace(dm[0], `/*DATI-INIZIO*/{\n${gs.join(",\n")}\n}/*DATI-FINE*/`));
+  scriviDati("risultati.js", html.replace(dm[0], `/*DATI-INIZIO*/{\n${gs.join(",\n")}\n}/*DATI-FINE*/`));
 }
 
 const report = ["### Risultati dal Match Centre FIR",
