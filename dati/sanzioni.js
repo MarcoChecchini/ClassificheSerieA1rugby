@@ -1,9 +1,5 @@
-// File scritto dal bot (GitHub Action "Aggiorna risultati"): può essere riscritto a ogni esecuzione.
-// Per correggere un dato sbagliato usa dati/correzioni.js, così la correzione non si perde.
-/* ===== SANZIONI =====
-   Le altre voci dei comunicati del Giudice Sportivo (ammende alle società, ammonizioni, sanzioni a dirigenti e tecnici...).
-   Le aggiunge in automatico scripts/giudice.mjs; si possono correggere a mano. La pagina mostra nella scheda della partita
-   solo le multe alle squadre, prese dal primo comunicato uscito dopo la partita. */
+// Dati aggiornati in automatico: una modifica fatta qui può essere sovrascritta.
+// Per correggere un dato sbagliato usa dati/correzioni.js.
 const SANZIONI=/*SANZIONI-INIZIO*/[
 {"com":1,"data":"2026-10-21","pdf":"https://www.federugby.it/wp-content/uploads/COMAMASCH01GS2026.2027.pdf","sezione":"SANZIONI DI GIOCO ADOTTATE DALL'ARBITRO - AUTOMATICHE","testo":"ANDREOLI RICCARDO, della ASD VILLORBA RUGBY, espulso temporaneamente al 35° del 2°tempo"},
 {"com":1,"data":"2026-10-21","pdf":"https://www.federugby.it/wp-content/uploads/COMAMASCH01GS2026.2027.pdf","sezione":"SANZIONI DI GIOCO ADOTTATE DALL'ARBITRO - AUTOMATICHE","testo":"ANGOTTI CHRISTIAN, della VII RUGBY TORINO SSD A R.L., espulso temporaneamente al 24° del 1°tempo"},

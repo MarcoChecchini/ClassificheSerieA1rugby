@@ -1,8 +1,5 @@
-// File scritto dal bot (GitHub Action "Aggiorna risultati"): può essere riscritto a ogni esecuzione.
-// Per correggere un dato sbagliato usa dati/correzioni.js, così la correzione non si perde.
-/* ===== SQUALIFICHE =====
-   Dai comunicati del Giudice Sportivo (PDF su federugby.it): una voce per giocatore squalificato.
-   Le aggiunge in automatico scripts/giudice.mjs; si possono correggere a mano (i comunicati già letti non vengono riscritti). */
+// Dati aggiornati in automatico: una modifica fatta qui può essere sovrascritta.
+// Per correggere un dato sbagliato usa dati/correzioni.js.
 const SQUALIFICHE=/*SQUALIFICHE-INIZIO*/[
 {"com":1,"data":"2026-10-21","pdf":"https://www.federugby.it/wp-content/uploads/COMAMASCH01GS2026.2027.pdf","nome":"LUBIATO MORGAN","squadra":"RUGBY CASALE ASD","motivo":"doppio cartellino giallo","squalifica":"una settimana di squalifica automatica","periodo":"dal 19/10/2026 al 25 Ottobre 2026 compresi","minuto":65,"testo":"espulso temporaneamente al 7° ed al 25° del 2°tempo, infraz. Art. 026/02 lett. b) (doppio cartellino giallo), UNA SETTIMANA DI SQUALIFICA AUTOMATICA (dal 19/10/2026 al 25 Ottobre 2026 compresi)"},
 {"com":1,"data":"2026-10-21","pdf":"https://www.federugby.it/wp-content/uploads/COMAMASCH01GS2026.2027.pdf","nome":"MONFRINO MARCO","squadra":"VII RUGBY TORINO SSD A R.L.","motivo":"doppio cartellino giallo","squalifica":"una settimana di squalifica automatica","periodo":"dal 19/10/2026 al 25 Ottobre 2026 compresi","minuto":53,"testo":"espulso temporaneamente al 20° del 1°tempo ed al 13° del 2°tempo, infraz. Art. 026/02 lett. b) (doppio cartellino giallo), UNA SETTIMANA DI SQUALIFICA AUTOMATICA (dal 19/10/2026 al 25 Ottobre 2026 compresi)"},

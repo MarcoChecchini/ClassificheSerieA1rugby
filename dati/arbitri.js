@@ -1,8 +1,5 @@
-// File scritto dal bot (GitHub Action "Aggiorna risultati"): può essere riscritto a ogni esecuzione.
-// Per correggere un dato sbagliato usa dati/correzioni.js, così la correzione non si perde.
-/* ===== ARBITRI =====
-   Ufficiali di gara dal Match Centre FIR (arbitro, giudici di linea, TMO) con data, ora e campo.
-   Li aggiorna in automatico scripts/arbitri.mjs (le designazioni escono di solito il giovedì). */
+// Dati aggiornati in automatico: una modifica fatta qui può essere sovrascritta.
+// Per correggere un dato sbagliato usa dati/correzioni.js.
 const ARBITRI=/*ARBITRI-INIZIO*/[
 {"g":1,"gi":1,"h":"Livorno Rugby","a":"Amatori Rugby Alghero","data":"2026-10-18","ora":"15:30","campo":"C. MONTANO","arb":["MENGA,PIETRO","BA"],"gl":[["MIRABELLA,FRANCESCO MARIA","PI"],["MARINAI,GABRIELE","LI"]]},
 {"g":1,"gi":1,"h":"Rugby Cavalieri","a":"CUS Torino","data":"2026-10-18","ora":"15:30","campo":"CAMPO CARLO MONTANO","arb":["CHIRNOAGA,GABRIEL IONUT","RM"],"gl":[["DI CAMILLO,MIRKO","PE"],["AQUILANO,EDOARDO","PO"]]},

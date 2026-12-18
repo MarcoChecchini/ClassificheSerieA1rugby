@@ -251,7 +251,7 @@ body.pgdeco .flt{background:color-mix(in srgb,var(--card) 85%,transparent)}
 <footer class="msg" style="text-align:center;margin:24px 0 8px">Sito non ufficiale, dati dalle pubblicazioni FIR · <a href="privacy.html" style="color:inherit">Privacy e cookie</a></footer>
 </main>
 
-<!-- Dati del sito: cartella dati/ (vedi README). correzioni.js va caricato per ultimo. -->
+<!-- Dati del sito: correzioni.js va caricato per ultimo. -->
 <script src="dati/squadre.js"></script>
 <script src="dati/penalita.js"></script>
 <script src="dati/arbitri.js"></script>
@@ -263,7 +263,7 @@ body.pgdeco .flt{background:color-mix(in srgb,var(--card) 85%,transparent)}
 <script src="dati/sanzioni.js"></script>
 <script src="dati/correzioni.js"></script>
 <script>
-/* Applica dati/correzioni.js sopra i dati del bot. Ogni correzione è indipendente: se una non va, le altre restano. */
+/* Applica dati/correzioni.js sopra gli altri dati. Ogni correzione è indipendente: se una non va, le altre restano. */
 (()=>{if(typeof CORREZIONI!=="object"||!CORREZIONI)return;
  const C=CORREZIONI,no=(t,c)=>console.warn("Correzione non applicata ("+t+"):",c);
  const sq=s=>{s=String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();return(T.find(t=>t.re.test(s))||{}).n};

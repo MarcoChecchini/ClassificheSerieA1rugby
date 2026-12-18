@@ -1,4 +1,4 @@
-// File aggiornato solo a mano: il bot non lo tocca.
+// File aggiornato solo a mano.
 // Squadre: nome mostrato, girone (1 = A1, 2-4 = gironi A2) ed espressione regolare con i nomi usati dalla FIR.
 // Se la FIR usa un nome nuovo, aggiungi l'alias all'espressione regolare della squadra.
 const T=[

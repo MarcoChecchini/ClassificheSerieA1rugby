@@ -1,6 +1,6 @@
 // CORREZIONI FATTE A MANO
-// Il bot non apre mai questo file. La pagina carica prima i dati del bot e poi applica queste correzioni sopra:
-// anche se il bot riscrive i suoi file, quello che è scritto qui vince sempre.
+// Questo file non viene mai toccato dagli aggiornamenti automatici. La pagina carica prima gli altri dati e poi applica
+// queste correzioni sopra: anche se gli altri file vengono riscritti, quello che è scritto qui vince sempre.
 // Quando la FIR sistema il dato, la riga si può cancellare.
 // Una correzione che non trova il suo dato viene ignorata e segnalata nella console del browser ("Correzione non applicata").
 // Attenzione alle virgole tra una voce e l'altra e alle virgolette: un errore qui fa saltare tutte le correzioni (il sito funziona lo stesso).

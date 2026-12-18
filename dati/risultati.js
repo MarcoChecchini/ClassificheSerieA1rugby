@@ -1,7 +1,5 @@
-// File scritto dal bot (GitHub Action "Aggiorna risultati"): può essere riscritto a ogni esecuzione.
-// Per correggere un dato sbagliato usa dati/correzioni.js, così la correzione non si perde.
-// Risultati per girone e giornata. Aggiornati in automatico da scripts/aggiorna.mjs (GitHub Action);
-// si possono anche correggere a mano: una riga per partita, mete tra parentesi.
+// Dati aggiornati in automatico: una modifica fatta qui può essere sovrascritta.
+// Per correggere un dato sbagliato usa dati/correzioni.js.
 const DATA=/*DATI-INIZIO*/{
 "1":{
  "1":[
