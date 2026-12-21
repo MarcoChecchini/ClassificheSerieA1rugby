@@ -11,6 +11,8 @@ const CORREZIONI = {
   // Per toglierla: { girone: 2, giornata: 5, riga: "...", togli: true }
   risultati: [
     // { girone: 2, giornata: 5, riga: "MODENA RUGBY - BRIXIA 24 - 20 ( 3- 2)" },
+    // Risultato rettificato dal Giudice Sportivo (Match Centre FIR: 0-28, "rettificato"); in campo era finita 25-40.
+    { girone: 4, giornata: 8, riga: "PRIMAVERA RUGBY - FIFASECURITY SAN BENEDETTO 0 - 28 ( 0- 4)" },
   ],
 
   // TABELLINI: nel tabellino che comincia con "partita" (come in dati/tabellini.js) sostituisce "trova" con "sostituisci".
