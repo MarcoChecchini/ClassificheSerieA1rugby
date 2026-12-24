@@ -48,7 +48,7 @@ const ARBITRI=/*ARBITRI-INIZIO*/[
 {"g":1,"gi":8,"h":"Piacenza Rugby","a":"CUS Torino","data":"2027-01-10","ora":"14:30","campo":"WALTER BELTRAMETTI  N 1"},
 {"g":1,"gi":8,"h":"Rugby Cavalieri","a":"Pesaro Rugby","data":"2027-01-10","ora":"14:30","campo":"CAMPO CARLO MONTANO"},
 {"g":1,"gi":8,"h":"Rugby Parma","a":"Rugby Calvisano","data":"2027-01-10","ora":"14:30","campo":"CAMPO \"GIUSEPPE BANCHINI\" N 1"},
-{"g":1,"gi":8,"h":"Unione Rugby Capitolina","a":"Valsugana Rugby Junior Padova","data":"2027-01-10","ora":"14:30","campo":"CAMPO DELL'UNIONE N.1"},
+{"g":1,"gi":8,"h":"Unione Rugby Capitolina","a":"Valsugana Rugby Junior Padova","data":"2027-01-09","ora":"15:30","campo":"CAMPO DELL'UNIONE N.1"},
 {"g":1,"gi":9,"h":"CUS Torino","a":"Rugby Parma","data":"2027-01-17","ora":"14:30","campo":"ALBONICO N.1 (GUGLIELMINO)"},
 {"g":1,"gi":9,"h":"Isweb Avezzano","a":"Rugby Cavalieri","data":"2027-01-17","ora":"14:30","campo":"STADIO DEL RUGBY ANGELO TROMBETTA"},
 {"g":1,"gi":9,"h":"Piacenza Rugby","a":"Pesaro Rugby","data":"2027-01-17","ora":"14:30","campo":"WALTER BELTRAMETTI  N 1"},
