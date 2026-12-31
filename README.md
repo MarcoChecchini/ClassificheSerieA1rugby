@@ -32,7 +32,7 @@ I dati non stanno più dentro `index.html` ma nella cartella `dati/`; la pagina 
 
 **Per correggere un dato sbagliato della FIR** (risultato, tabellino, arbitro, squalifica, sanzione) aggiungi una riga in `dati/correzioni.js`: ci sono gli esempi per ogni tipo. La pagina carica prima i dati del bot e poi applica le correzioni, quindi restano valide anche quando il bot riscrive i suoi file. Una correzione che non trova il suo dato viene ignorata e segnalata nella console del browser con "Correzione non applicata". Le rose, lo staff, le squadre e le penalità si correggono direttamente nel loro file.
 
-Per pubblicare il sito servono `index.html`, `privacy.html`, `ads.txt` e tutte le cartelle `dati/` e `font/` (caratteri Bungee Inline, Bungee e Figtree, licenza OFL).
+Per pubblicare il sito servono `index.html`, `privacy.html`, `ads.txt` e tutte le cartelle `dati/`, `img/` (foto di copertina) e `font/` (caratteri Bungee Inline, Bungee e Figtree, licenza OFL).
 
 ## Aggiornamento automatico
 
