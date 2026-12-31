@@ -1,11 +1,15 @@
 # ClassificheSerieA1rugby
 Contiene le classifiche giornata per giornata del campionato di Serie A di rugby (girone A1 e i tre gironi A2), con calendario completo e le rose dei giocatori.
 
-La pagina ha tre sezioni:
-- **Classifiche**: risultati della giornata (una partita per riga), poi classifica e calendario di tutte le 22 giornate (le partite da giocare hanno il punteggio `-- – --`). Toccando una squadra in classifica si apre la sua formazione nella giornata scelta (titolari e panchina, minuti giocati, ingressi e uscite, mete, cartellini e punti); con le frecce si passa alle formazioni delle altre squadre in ordine di classifica. Da lì si apre anche il riquadro con tutte le partite e il totale della stagione.
+La pagina si apre sulla **Home** (prossimo turno, chi è in testa, la tua squadra) e ha tre sezioni:
+- **Classifiche**: risultati della giornata (una partita per riga), poi classifica e calendario di tutte le 22 giornate (le partite da giocare hanno il punteggio `-- – --`). Toccando una squadra in classifica si apre la sua formazione nella giornata scelta (titolari e panchina, minuti giocati, ingressi e uscite, mete, cartellini e punti); con le frecce si passa alle formazioni delle altre squadre in ordine di classifica.
   Toccando un **risultato** si apre la scheda della partita: le due formazioni complete a confronto (i 15 titolari numero per numero e la panchina) con i minuti giocati, ingressi e uscite; le mete di ogni squadra con marcatore, minuto e trasformazione; calci piazzati e drop; i cartellini gialli e rossi con il minuto (per i rossi motivo e squalifica dal Giudice Sportivo); le multe date alle due squadre, se ci sono; l'arbitro.
 - **Statistiche**: per ogni girone, all'ultima giornata giocata, miglior attacco e miglior difesa, i 5 giocatori con più punti, i 5 con più mete e i 5 migliori al piede (punti da trasformazioni e punizioni) e le classifiche dei cartellini gialli e rossi, più la **squadra più fallosa** (somma di gialli e rossi della squadra). Con pari merito sull'ultimo posto utile compaiono tutti. L'ultimo riquadro, **Tutti i gironi**, mette insieme i quattro gironi. Sotto i gironi si sceglie **Totale** oppure una singola giornata. Si aggiornano da sole con risultati e tabellini.
-- **Rose giocatori**: le rose 2026-27 dall'annuario *Rugby 2027* (Pacitti – Volpe), divise per girone e per ruolo. Nella pagina di ogni squadra, in cima, il pulsante **Info società** sotto il nome, che apre staff tecnico e società, più fondazione, colori, campo e sponsor, dall'annuario; file `dati/staff.js`), poi i 5 migliori per punti, mete e punti al piede, più gialli e rossi. Toccando un giocatore si vede la sua scheda partita per partita.
+- **Rose giocatori**: le rose 2026-27 dall'annuario *Rugby 2027* (Pacitti – Volpe), divise per girone e per ruolo. Nella pagina di ogni squadra, in cima, il pulsante **Info società** sotto il nome, che apre staff tecnico e società, più fondazione, colori, campo e sponsor, dall'annuario; file `dati/staff.js`), poi i 5 migliori per punti, mete e punti al piede, più gialli e rossi. Toccando un giocatore si vede la sua scheda partita per partita. La scheda **Stagione** della squadra mostra presenze, minuti e punti di tutti i giocatori, in totale o giornata per giornata.
+
+Dalla scheda di una partita, **Crea la grafica** prepara l'immagine per le storie e i post di Instagram (risultato o formazione).
+
+Colori dei gironi: 1 azzurro, 2 rosso, 3 arancio, 4 viola.
 
 Le statistiche dei giocatori sono calcolate nella pagina dal testo dei tabellini FIR, salvato in `dati/tabellini.js`.
 
@@ -28,7 +32,7 @@ I dati non stanno più dentro `index.html` ma nella cartella `dati/`; la pagina 
 
 **Per correggere un dato sbagliato della FIR** (risultato, tabellino, arbitro, squalifica, sanzione) aggiungi una riga in `dati/correzioni.js`: ci sono gli esempi per ogni tipo. La pagina carica prima i dati del bot e poi applica le correzioni, quindi restano valide anche quando il bot riscrive i suoi file. Una correzione che non trova il suo dato viene ignorata e segnalata nella console del browser con "Correzione non applicata". Le rose, lo staff, le squadre e le penalità si correggono direttamente nel loro file.
 
-Per pubblicare il sito servono `index.html`, `privacy.html`, `ads.txt` e tutta la cartella `dati/`.
+Per pubblicare il sito servono `index.html`, `privacy.html`, `ads.txt` e tutte le cartelle `dati/` e `font/` (caratteri Bungee Inline, Bungee e Figtree, licenza OFL).
 
 ## Aggiornamento automatico
 
