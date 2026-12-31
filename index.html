@@ -1387,6 +1387,47 @@ function parseTab(txt){
  return res}
 const MATCHES=TABELLINI.map(parseTab).filter(m=>{if(m.err){console.warn("Tabellino:",m.err);return false}m.warn.forEach(w=>console.warn("Tabellino:",w));return true});
 setTimeout(()=>{if(typeof render==="function")render()});
+// Cartellini: fa fede il Giudice Sportivo. Quando il comunicato della partita è uscito, i cartellini di ogni squadra
+// diventano quelli ufficiali (SANZIONI = gialli, SQUALIFICHE = rossi e doppi gialli; doppio giallo = 2 gialli + 1 rosso).
+// Si aggiungono quelli che mancano nel tabellino e si tolgono quelli dati al giocatore sbagliato; se un cartellino c'è in
+// entrambi resta il minuto del tabellino. Se il comunicato manca o un nome non si riconosce, la squadra resta com'è nel tabellino.
+(()=>{const of=[],date={},gg=(a,b)=>(new Date(b)-new Date(a))/864e5;
+ const min=x=>+x[1]+(/^(2|s)/i.test(x[2])?40:0),RE=/(\d+)\s*[°º]?(?:\s*del\s*(1|2|primo|secondo))/gi;
+ SANZIONI.forEach(s=>{if(s.data)date[s.com]=s.data;if(!/ADOTTATE DALL.ARBITRO/i.test(s.sezione||""))return;
+  const v=String(s.testo).match(/^([^,]+),\s*della\s+(.+?),\s*(espulso temporaneamente.*)$/i);if(!v){console.warn("Cartellino non letto:",s.testo);return}
+  const t=[...v[3].matchAll(RE)].map(min);of.push({com:s.com,n:v[1],tn:(findT(v[2])||{}).n,y:t.length?t:[null],r:[]})});
+ SQUALIFICHE.forEach(s=>{if(s.data)date[s.com]=s.data;const f=String(s.testo||"").split(/infraz/i)[0];if(!s.nome||!/espuls/i.test(f))return;
+  const tn=(findT(s.squadra)||{}).n,dg=/doppio cartellino/i.test(s.testo);let t=[...f.matchAll(RE)].map(min);
+  if(dg){const d=f.match(/(\d+)\s*[°º]?\s*ed?\s+al\s+(\d+)\s*[°º]?\s*del\s*(1|2|primo|secondo)/i);if(d)t=[min([0,d[1],d[3]]),min([0,d[2],d[3]])]; // "al 7° ed al 25° del 2°tempo"
+   while(t.length<2)t.push(null)}
+  of.push({com:s.com,n:s.nome,tn,y:dg?t:[],r:[{t:t.length?t[t.length-1]:/fine gara/i.test(f)?80:null,dg}]})});
+ const com=Object.entries(date).map(([c,d])=>[+c,d]).sort((a,b)=>a[1].localeCompare(b[1]));
+ // comunicato della partita: il primo uscito dopo la data in cui si è giocata, entro 10 giorni
+ const comOf=m=>{const a=ARBITRI.find(x=>x.gi===m.ri+1&&x.h===m.h&&x.a===m.a),d=(a&&a.data)||(CAL[m.g]&&CAL[m.g][m.ri]||{}).d;
+  const c=d&&com.find(x=>x[1]>=d);return c&&gg(d,c[1])<=10?c[0]:null};
+ const cs=MATCHES.map(comOf);
+ const trova=(tn,pl,n)=>{const k=norm(n),fn=p=>p.rid>=0?ROSE[tn].p[p.rid]:null;
+  let c=pl.filter(p=>fn(p)&&norm(fn(p)[1]+" "+fn(p)[0])===k);if(c.length===1)return c[0];
+  const parti=p=>{const x=p.name.match(/^([A-ZÀ-Ý][a-zà-ÿ]{0,3})\.\s*(.+)$/);return x?[norm(x[2]),norm(x[1])]:[norm(fn(p)?fn(p)[1]:p.name),""]};
+  const w=k.split(" "),ok=(p,f)=>{const[s,i]=parti(p);for(let j=1;j<=w.length;j++)if(f(w.slice(0,j).join(" "),s)&&(!i||j===w.length||w.slice(j).some(z=>z.startsWith(i))))return true;return false};
+  for(const f of[(a,b)=>a===b,(a,b)=>a.length>=5&&(b.startsWith(a+" ")||lev(a,b)<=1)]){c=pl.filter(p=>ok(p,f));if(c.length===1)return c[0];if(c.length)return null}
+  return pl.find(p=>norm(p.name).split(" ").sort().join(" ")===w.slice().sort().join(" "))||null};
+ MATCHES.forEach((m,mi)=>{if(!cs[mi])return;const fatte=[];
+  [m.h,m.a].forEach(tn=>{if(MATCHES.some((x,xi)=>xi!==mi&&x.T[tn]&&cs[xi]===cs[mi]))return; // due partite nello stesso comunicato: non si sa di quale sia il cartellino
+   const pl=m.T[tn].pl,U=new Map();let bad=false;
+   of.filter(o=>o.com===cs[mi]&&o.tn===tn).forEach(o=>{const p=trova(tn,pl,o.n);if(!p){bad=true;console.warn("Cartellino del Giudice Sportivo non assegnato:",tn,o.n);return}
+    const u=U.get(p)||{y:[],r:[]};u.y.push(...o.y);u.r.push(...o.r);U.set(p,u)});
+   if(bad)return;fatte.push(tn);
+   pl.forEach(p=>{const u=U.get(p)||{y:[],r:[]};if(!u.y.length&&!u.r.length&&!p.y&&!p.r)return;
+    // coppie più vicine come minuto: quelle restano, il resto si aggiunge o si toglie
+    const pari=(k,uf)=>{let ho=m.cards.filter(c=>c.p===p&&c.k===k),manca=[...uf];
+     while(ho.length&&manca.length){let b=[0,0,1e9];ho.forEach((c,i)=>manca.forEach((t,j)=>{const d=c.t==null||t==null?500:Math.abs(c.t-t);if(d<b[2])b=[i,j,d]}));ho.splice(b[0],1);manca.splice(b[1],1)}
+     m.cards=m.cards.filter(c=>!ho.includes(c));manca.forEach(t=>m.cards.push({k,t,end:null,name:p.name,p,tn}));return manca};
+    pari("y",u.y);pari("r",u.r.map(x=>x.t)).forEach(t=>{if(t==null||p.min==null)return;p.segs=p.segs.map(([a,b])=>[a,Math.min(b,t)]).filter(([a,b])=>b>a);p.min=p.segs.reduce((s,[a,b])=>s+b-a,0)});
+    if(u.r.some(x=>x.dg))m.cards.forEach(c=>{if(c.p===p&&c.k==="r"){c.dg=true;const g=m.cards.filter(x=>x.p===p&&x.k==="y").sort((x,y)=>(x.t??0)-(y.t??0));if(g.length>1&&c.t!=null)g[g.length-1].t=c.t}}); // il secondo giallo è il rosso
+    p.y=u.y.length;p.r=u.r.length})});
+  if(fatte.length===2)m.cards=m.cards.filter(c=>c.p); // nomi del tabellino non riconosciuti: ormai ci sono quelli ufficiali
+  m.cards.sort((a,b)=>(a.t==null?999:a.t)-(b.t==null?999:b.t)||(a.k<b.k?1:a.k>b.k?-1:0))})})();
 // Ogni cartellino rosso viene collegato alla squalifica del Giudice Sportivo: stessa squadra, stesso cognome,
 // comunicato uscito dopo la partita (il primo utile).
 (()=>{const used=new Set();

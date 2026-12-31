@@ -68,6 +68,7 @@ La stessa Action legge dal Match Centre della FIR (quello della pagina [federugb
 
 La stessa Action legge anche i comunicati del Giudice Sportivo della Serie A maschile (PDF su federugby.it) con `scripts/giudice.mjs` e salva le squalifiche dei giocatori in `dati/squalifiche.js`: motivo, durata e periodo. La pagina collega ogni cartellino rosso alla sua squalifica (stessa squadra, stesso cognome, primo comunicato dopo la partita) e la mostra in Statistiche, nella pagina squadra delle Rose e nella scheda del giocatore. Finché il comunicato non esce compare "motivo non ancora pubblicato".
 
+- **Cartellini**: per ogni partita con il comunicato già uscito, gialli e rossi mostrati e contati nel sito sono quelli del Giudice Sportivo, non quelli del tabellino (doppio giallo = 2 gialli + 1 rosso, staff escluso). Lo fa la pagina a ogni apertura, quindi vale anche per le giornate nuove e gli aggiornamenti automatici non lo cancellano. Fino all'uscita del comunicato, o se un nome non viene riconosciuto (avviso nella console), restano i cartellini del tabellino. Per correggere un cartellino ufficiale sbagliato: `dati/correzioni.js`, sezioni `sanzioni` e `squalifiche`.
 - Le altre voci dei comunicati (multe, ammonizioni, interdizioni...) finiscono in `dati/sanzioni.js`; la scheda della partita mostra solo le multe alle due squadre, dal primo comunicato uscito dopo la partita.
 - I comunicati già letti non vengono riscritti: le correzioni a mano restano.
 - Le voci che lo script non riesce a leggere compaiono nel riepilogo dell'esecuzione con un avviso giallo.
