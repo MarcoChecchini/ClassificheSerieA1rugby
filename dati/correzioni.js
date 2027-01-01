@@ -27,6 +27,13 @@ const CORREZIONI = {
     { partita: "CUS MILANO – MODENA", trova: "; s: 2′", sostituisci: "; st: 2′" },
     { partita: "PRIMAVERA – SAN BENEDETTO", trova: "m. Agostino", sostituisci: "m. D’Agostino" },
     { partita: "SAN DONÀ – UNIONE FIRENZE", trova: "Mammoletto tr, Cancellier", sostituisci: "Mammoletto tr. Cancellier" },
+    { partita: "AMATORI&UNION MILANO – BRIXIA", trova: "m.tecnica Amatori,", sostituisci: "m.tecnica Amatori&Union," },
+    { partita: "PARMA – LIVORNO", trova: "Degli Antoni L.", sostituisci: "L. Degli Antoni" },
+    { partita: "PARMA – LIVORNO", trova: "Degli L. Antoni", sostituisci: "L. Degli Antoni" },
+    // Zanella a Feltre: il sito del Rugby Casale indica Alessandro.
+    { partita: "FELTRE – CASALE", trova: "m. Zanella", sostituisci: "m. A. Zanella" },
+    // Zanella con Villorba: la meta è al 39' del primo tempo, quando in campo c'era solo Lorenzo (Alessandro è entrato al 18' st).
+    { partita: "CASALE – VILLORBA", trova: "m. Zanella", sostituisci: "m. L. Zanella" },
     // { partita: "PARMA – PIACENZA", trova: "Sorio", sostituisci: "Sorio jr" },
   ],
 
