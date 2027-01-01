@@ -710,6 +710,7 @@ li.top{z-index:auto!important}
 .dots button[aria-current]{width:22px;background:#fff}
 .dots button::after{content:"";display:block;margin:-10px;height:28px}
 .cover>img.s2{object-position:52% 40%}
+.cover>img.s3{object-position:40% 35%}
 
 .mc.mb{display:grid!important;align-items:stretch!important;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);padding:0!important;min-height:0;border-radius:16px;overflow:hidden;text-align:center;box-shadow:none!important;background:linear-gradient(90deg,color-mix(in srgb,var(--h) 55%,#132e26),color-mix(in srgb,var(--h) 18%,#132e26) 45%,color-mix(in srgb,var(--a) 18%,#132e26) 55%,color-mix(in srgb,var(--a) 55%,#132e26))!important;transition:transform .15s ease,filter .15s}
 .mc.mb::before{display:none}
@@ -882,6 +883,7 @@ html .sst .stot[aria-pressed="true"]{background:var(--gc)!important;color:var(--
  <div class="cover" id="cover">
   <img class="sl on" src="img/copertina-1.webp" width="2200" height="1466" alt="Un giocatore del Valpolicella calcia un piazzato a Feltre, con le montagne alle spalle">
   <img class="sl s2" src="img/copertina-2.webp" width="1800" height="1440" alt="Un giocatore del CUS Torino porta palla tra i difensori del Valsugana">
+  <img class="sl s3" src="img/copertina-3.webp" width="2200" height="1320" alt="Un giocatore del Rugby Milano corre con la palla tra due avversari del Rovato">
   <div class="wrap cvt"><h2 id="ht"></h2><p id="hs"></p></div>
   <div class="wrap cvb"><button class="sbar" data-cerca="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.6 4.6"/></svg>Cerca squadra o giocatore</button><div class="capr"><span class="dots" id="cdots"></span><button class="cap" id="ccap" data-mt="0|Rugby Feltre|Valpolicella Rugby"><b>Feltre–Valpolicella, 1ª giornata</b> · Foto @mongitello</button></div></div>
  </div>
@@ -1816,10 +1818,10 @@ const CRV=$("cover");
 new IntersectionObserver(([e])=>document.documentElement.classList.toggle("giu",!e.isIntersecting),{rootMargin:"-60px 0px 0px"}).observe(CRV);
 
 // Copertina: foto che scorrono
-(()=>{const SL=[{mt:"0|Rugby Feltre|Valpolicella Rugby",t:"Feltre–Valpolicella, 1ª giornata",c:"Foto @mongitello"},{mt:"4|CUS Torino|Valsugana Rugby Junior Padova",t:"CUS Torino–Valsugana, 5ª giornata",c:"Foto KataSkatt"}];
+(()=>{const SL=[{mt:"0|Rugby Feltre|Valpolicella Rugby",t:"Feltre–Valpolicella, 1ª giornata",c:"Foto @mongitello"},{mt:"4|CUS Torino|Valsugana Rugby Junior Padova",t:"CUS Torino–Valsugana, 5ª giornata",c:"Foto KataSkatt"},{mt:"6|Rugby Milano|Rugby Rovato",t:"ASR Milano–Rovato, 7ª giornata"}];
  const els=[...CRV.querySelectorAll(":scope>.sl")],cap=$("ccap"),dt=$("cdots");CRV.querySelectorAll(".sl.pt").forEach(x=>x.querySelector(".bg").src=x.querySelector(".fg").src);
  let k=0,tm=null;dt.innerHTML=SL.map((_,i)=>`<button aria-label="Foto ${i+1}"></button>`).join("");
- const show=i=>{k=(i+SL.length)%SL.length;els.forEach((e,j)=>e.classList.toggle("on",j===k));[...dt.children].forEach((b,j)=>j===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));cap.dataset.mt=SL[k].mt;cap.innerHTML=`<b>${SL[k].t}</b> · ${SL[k].c}`};
+ const show=i=>{k=(i+SL.length)%SL.length;els.forEach((e,j)=>e.classList.toggle("on",j===k));[...dt.children].forEach((b,j)=>j===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));cap.dataset.mt=SL[k].mt;cap.innerHTML=`<b>${SL[k].t}</b>${SL[k].c?" · "+SL[k].c:""}`};
  const go=()=>{clearInterval(tm);if(!RM.matches)tm=setInterval(()=>show(k+1),6000)};
  [...dt.children].forEach((b,j)=>b.onclick=e=>{e.stopPropagation();show(j);go()});
  let x0=null;CRV.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});CRV.addEventListener("touchend",e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){show(k+(d<0?1:-1));go()}},{passive:true});
