@@ -18,6 +18,15 @@ const CORREZIONI = {
   // TABELLINI: nel tabellino che comincia con "partita" (come in dati/tabellini.js) sostituisce "trova" con "sostituisci".
   // Il testo da trovare va scritto esattamente come nel tabellino; vengono sostituite tutte le volte che compare.
   tabellini: [
+    { partita: "PIACENZA – VALSUGANA", trova: "Chino; 32’", sostituisci: "Chino, 32’" },
+    { partita: "PERUGIA – RUGBY ROMA", trova: "Sotelo Gomez", sostituisci: "Sotelo" },
+    { partita: "PERUGIA – RUGBY ROMA", trova: "Fatucci; 29’", sostituisci: "Fatucci, 29’" },
+    { partita: "PAGANICA – CUS CATANIA", trova: "Rotellini; 30′", sostituisci: "Rotellini, 30′" },
+    { partita: "ROVATO – AMATORI&UNION MILANO", trova: "tr Guidi", sostituisci: "tr. Guidi" },
+    { partita: "LAZIO – PAGANICA", trova: "st; 13’", sostituisci: "st: 13’" },
+    { partita: "CUS MILANO – MODENA", trova: "; s: 2′", sostituisci: "; st: 2′" },
+    { partita: "PRIMAVERA – SAN BENEDETTO", trova: "m. Agostino", sostituisci: "m. D’Agostino" },
+    { partita: "SAN DONÀ – UNIONE FIRENZE", trova: "Mammoletto tr, Cancellier", sostituisci: "Mammoletto tr. Cancellier" },
     // { partita: "PARMA – PIACENZA", trova: "Sorio", sostituisci: "Sorio jr" },
   ],
 
